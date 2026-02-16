@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding -->
+  <meta charset="UTF-8">
+
+  <!-- Makes the layout responsive on mobile devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MPUZA Page</title>
+
+  <!-- Font Awesome icons library -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<!-- 
+BODY STYLING
+bg-[#e1f3fd]  -> background-color
+font-sans     -> font-family: sans-serif
+antialiased   -> smoother font rendering
+p-4 md:p-5    -> padding (mobile first)
+-mt-4         -> negative margin-top
+-->
+<body class="bg-[#e1f3fd] font-sans antialiased p-4 md:p-5 -mt-4">
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <!-- 
+  sticky top-0  -> position: sticky; top:0
+  z-50          -> ensures header stays above content
+  flex          -> display:flex
+  justify-between -> space between logo & content
+  flex-wrap     -> prevents overflow on small screens
+  -->
+  <header class="bg-red-600 text-white sticky top-0 z-50 flex items-center justify-between px-6 py-2 -mx-4 md:-mx-6 shadow-md flex-wrap gap-2">
+
+    <!-- Logo -->
+    <div class="text-2xl font-bold tracking-wide">
+      <!-- font-size + font-weight -->
+      Mpuza
+    </div>
+
+    <!-- ================= NAV ICONS ================= -->
+    <!-- flex + gap for spacing -->
+    <nav class="flex flex-wrap items-center gap-3 md:gap-5 text-xs">
+
+      <!-- NAV ITEM -->
+      <div class="flex flex-col items-center">
+        <!-- relative allows badge absolute positioning -->
+        <div class="relative">
+          <i class="fa-solid fa-user-plus text-lg"></i>
+
+          <!-- Notification badge -->
+          <!-- absolute positioning relative to icon -->
+          <span class="absolute -top-2 -right-3 bg-sky-500 text-white text-[11px] px-1 rounded-sm">
+            10+
+          </span>
+        </div>
+        <a href="#"><span class="mt-1">My Network</span></a>
+      </div>
+
+      <!-- REPEATED ICON STRUCTURE -->
+      <div class="flex flex-col items-center">
+        <div class="relative">
+          <i class="fa-solid fa-book-open text-lg"></i>
+          <span class="absolute -top-2 -right-3 bg-sky-500 text-white text-[11px] px-1 rounded-sm">2</span>
+        </div>
+        <a href="#"><span class="mt-1">Courses</span></a>
+      </div>
+
+      <div class="flex flex-col items-center">
+        <div class="relative">
+          <i class="fa-regular fa-bell text-lg"></i>
+          <span class="absolute -top-2 -right-3 bg-sky-500 text-white text-[11px] px-1 rounded-sm">7</span>
+        </div>
+        <a href="#"><span class="mt-1">Notifications</span></a>
+      </div>
+
+      <div class="flex flex-col items-center">
+        <div class="relative">
+          <i class="fa-brands fa-black-tie text-2"></i>
+          <span class="absolute -top-2 -right-3 bg-sky-500 text-white text-[11px] px-1 rounded-sm">7</span>
+        </div>
+        <a href="#" class="text-sm mt-1">Job Alerts</a>
+      </div>
+    </nav>
+
+    <!-- ================= SEARCH BAR ================= -->
+    <!-- 
+    flex -> icon + input inline
+    rounded-md -> border-radius
+    -->
+    <div class="flex items-center bg-white rounded-md px-2 py-1 w-64">
+      <i class="fa-solid fa-magnifying-glass text-gray-500 mr-2"></i>
+      <input type="text" placeholder="Search" class="w-full outline-none text-black text-sm">
+    </div>
+
+    <!-- ================= USER ACTIONS ================= -->
+    <div class="flex items-center gap-4 flex-wrap">
+
+      <!-- Profile + Dropdown -->
+      <div class="flex items-center gap-1">
+        <img src="profile.jpeg" class="h-10 w-10 rounded-full">
+        <select class="bg-transparent text-white border-none outline-none text-sm mt-7">
+          <option class="text-black">ME</option>
+        </select>
+      </div>
+
+      <!-- CTA Button -->
+      <button class="bg-white text-red-600 rounded-full px-5 py-1.5 text-sm font-medium">
+        Become Refresher
+      </button>
+
+      <!-- Switch Account -->
+      <div class="flex items-center gap-1">
+        <img src="switch.png" class="w-5 h-5 ml-1">
+        <select class="bg-transparent text-white text-sm border-none outline-none mt-6">
+          <option class="text-black">Switch-to</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN LAYOUT ================= -->
+  <!-- 
+  flex-col -> mobile layout
+  lg:flex-row -> desktop layout
+  -->
+  <div class="flex flex-col lg:flex-row gap-6 mt-5">
+
+    <!-- ================= LEFT SIDEBAR ================= -->
+    <!-- lg:w-72 -> fixed width on desktop -->
+    <aside class="lg:w-72 w-full space-y-3">
+
+      <!-- PROFILE CARD -->
+      <div class="bg-[#e1f3fd] rounded-xl overflow-hidden">
+        <img src="hills.jpg" class="w-full h-20">
+
+        <!-- relative used for avatar positioning -->
+        <div class="relative px-3 pb-3">
+          <div class="absolute -top-10 left-20">
+            <img src="profile.jpeg" class="w-12 h-12 rounded-full">
+          </div>
+
+          <p class="text-xs text-right mt-1">
+            <i class="fa-solid fa-camera text-[10px]"></i> like what you see
+          </p>
+
+          <h3 class="font-bold text-base mt-4">Hirwa Christian</h3>
+          <p class="text-xs text-gray-600">Briefly describe who you are</p>
+          <a href="#" class="text-sky-600 text-xs">Add Headline</a>
+        </div>
+      </div>
+
+      <!-- STATS LIST -->
+      <!-- flex justify-between -> label left, value right -->
+      <div class="space-y-1 text-sm">
+        <div class="flex justify-between">
+          <span><i class="fa-regular fa-eye mr-2"></i>My profile viewer</span>
+          <strong class="text-sky-600">68</strong>
+        </div>
+        <div class="flex justify-between">
+          <span><i class="fa-solid fa-briefcase mr-2"></i>Job application</span>
+          <strong class="text-sky-600">13</strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= CENTER CONTENT ================= -->
+    <!-- lg:w-2/4 -> main content takes half width -->
+    <main class="lg:w-2/4 w-full space-y-4">
+
+      <!-- HOME CARD -->
+      <div class="bg-white p-3 rounded shadow-sm flex justify-between items-center">
+        <h3 class="font-bold">Home</h3>
+        <i class="fa-regular fa-star text-gray-600"></i>
+      </div>
+
+      <!-- POST INPUT -->
+      <div class="bg-white p-3 rounded shadow-sm">
+        <div class="flex items-center gap-2">
+          <img src="profile.jpeg" class="w-10 h-10 rounded-full">
+          <input class="w-full outline-none text-sm"
+                 placeholder="I have a Job, I can post to support jobless !">
+        </div>
+      </div>
+
+      <!-- GRID OF JOB CARDS -->
+      <!-- 
+      grid-cols-1 -> mobile
+      sm:grid-cols-3 -> tablet+
+      -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+
+        <!-- JOB CARD -->
+        <div class="bg-white p-3 rounded shadow text-center">
+          <img src="airtel.png">
+          <h4 class="font-bold text-sm">Airtel Rwanda</h4>
+          <p class="text-xs">Network & System Admin</p>
+          <button class="mt-2 bg-sky-500 text-white text-xs px-3 py-1 rounded">
+            Urgent Hiring !
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ================= RIGHT SIDEBAR ================= -->
+    <aside class="lg:w-80 w-full space-y-4">
+
+      <!-- FAVOURITE JOBS CARD -->
+      <div class="bg-white p-3 rounded-lg shadow-sm">
+        <div class="bg-sky-500 text-white text-xs px-2 py-1 rounded inline-block">
+          Favourited Jobs
+        </div>
+        <p class="text-xs mt-2">
+          Click on interested Job favourite icon to save it here.
+        </p>
+      </div>
+
+    </aside>
+  </div>
+
+</body>
+</html>
